@@ -1,34 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-
-interface TimelineItem {
-  id: string;
-  title: string;
-  subtitle: string;
-  period: string;
-  description: string;
-  side: 'left' | 'right';
-}
-
-const TIMELINE: TimelineItem[] = [
-  {
-    id: '1',
-    title: 'Freelance & Personal Projects',
-    subtitle: 'Full-Stack Developer & AI Solutions Architect',
-    period: '2023 – Present',
-    description: 'Building production-ready web applications, intelligent AI agents, and automated workflows. Specializing in Next.js, Python, FastAPI, and agentic AI systems.',
-    side: 'right',
-  },
-  {
-    id: '2',
-    title: 'Bachelor of Science in Computer Science',
-    subtitle: 'Currently Pursuing',
-    period: '2022 – Present',
-    description: 'Studying computer science fundamentals while actively building real-world projects and gaining professional development experience.',
-    side: 'left',
-  },
-];
+import { profile } from '@/lib/profile';
 
 export default function Journey() {
   const [isVisible, setIsVisible] = useState(false);
@@ -36,6 +9,7 @@ export default function Journey() {
   const sectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const section = sectionRef.current;
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -47,13 +21,13 @@ export default function Journey() {
       { threshold: 0.1 }
     );
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
+    if (section) {
+      observer.observe(section);
     }
 
     const handleScroll = () => {
-      if (sectionRef.current) {
-        const rect = sectionRef.current.getBoundingClientRect();
+      if (section) {
+        const rect = section.getBoundingClientRect();
         const windowHeight = window.innerHeight;
         const sectionHeight = rect.height;
 
@@ -69,26 +43,21 @@ export default function Journey() {
     handleScroll();
 
     return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
+      if (section) {
+        observer.unobserve(section);
       }
       window.removeEventListener('scroll', handleScroll);
     };
   }, []);
 
   return (
-    <section id="journey" className="py-20 px-6 bg-white dark:bg-slate-900 transition-colors" ref={sectionRef}>
+    <section id="experience" className="py-20 px-6 bg-white dark:bg-slate-900 transition-colors scroll-mt-20" ref={sectionRef}>
       <div className="max-w-5xl mx-auto">
         <div className={`transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-      
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-16 leading-tight">
-            From{' '}
+            Experience &amp;{' '}
             <span className="bg-gradient-to-r from-cyan-500 to-blue-600 dark:from-cyan-400 dark:to-blue-500 bg-clip-text text-transparent">
-              first commit
-            </span>{' '}
-            to{' '}
-            <span className="bg-gradient-to-r from-cyan-500 to-blue-600 dark:from-cyan-400 dark:to-blue-500 bg-clip-text text-transparent">
-              autonomous agents
+              education
             </span>
             .
           </h2>
@@ -103,7 +72,7 @@ export default function Journey() {
           />
 
           <div className="space-y-12">
-            {TIMELINE.map((item, index) => (
+            {profile.experience.map((item, index) => (
               <div
                 key={item.id}
                 className={`relative flex items-center ${

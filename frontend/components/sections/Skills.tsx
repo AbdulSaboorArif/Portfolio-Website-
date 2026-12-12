@@ -1,49 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-
-const SKILL_CATEGORIES = [
-  {
-    number: '01',
-    title: 'Frontend',
-    skills: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
-  },
-  {
-    number: '02',
-    title: 'Backend & Data',
-    skills: ['Python', 'FastAPI', 'MySQL', 'Database Design', 'REST APIs'],
-  },
-  {
-    number: '03',
-    title: 'AI & Agents',
-    skills: ['OpenAI Agents', 'Claude Agents', 'RAG Chatbots', 'n8n', 'OpenClaw'],
-  },
-  {
-    number: '04',
-    title: 'DevOps',
-    skills: ['Docker', 'Deployment', 'CI/CD'],
-  },
-];
-
-const SKILLS_WITH_PERCENTAGES = [
-  { name: 'Next.js', percentage: 95 },
-  { name: 'React', percentage: 92 },
-  { name: 'TypeScript', percentage: 88 },
-  { name: 'Python', percentage: 90 },
-  { name: 'FastAPI', percentage: 85 },
-  { name: 'MySQL', percentage: 82 },
-  { name: 'Tailwind CSS', percentage: 95 },
-  { name: 'OpenAI Agents', percentage: 88 },
-  { name: 'Claude Agents', percentage: 90 },
-  { name: 'Docker', percentage: 80 },
-  { name: 'n8n', percentage: 85 },
-];
-
-const TECH_MARQUEE = [
-  'Next.js', 'React', 'TypeScript', 'Python', 'FastAPI', 'MySQL',
-  'Tailwind CSS', 'Framer Motion', 'Docker', 'OpenAI',
-  'Claude', 'n8n', 'RAG', 'OpenClaw', 'GSAP'
-];
+import { profile } from '@/lib/profile';
 
 function SkillBar({ skill, percentage, delay }: { skill: string; percentage: number; delay: number }) {
   const [isVisible, setIsVisible] = useState(false);
@@ -65,13 +23,14 @@ function SkillBar({ skill, percentage, delay }: { skill: string; percentage: num
       { threshold: 0.1, rootMargin: '-100px' }
     );
 
-    if (ref.current) {
-      observer.observe(ref.current);
+    const node = ref.current;
+    if (node) {
+      observer.observe(node);
     }
 
     return () => {
-      if (ref.current) {
-        observer.unobserve(ref.current);
+      if (node) {
+        observer.unobserve(node);
       }
     };
   }, [percentage, delay]);
@@ -126,10 +85,16 @@ export default function Skills() {
     <section id="skills" className="py-20 px-6 bg-gray-50 dark:bg-slate-900 transition-colors">
       <div className="max-w-7xl mx-auto">
         <div className={`mb-16 transition-all duration-1000 delay-400 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+          <h2 className="text-4xl md:text-5xl font-bold text-center text-gray-900 dark:text-white mb-12">
+            My{' '}
+            <span className="bg-gradient-to-r from-purple-600 via-cyan-500 to-emerald-500 bg-clip-text text-transparent">
+              Skills
+            </span>
+          </h2>
           <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-8">Proficiency Levels Skills</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {SKILLS_WITH_PERCENTAGES.map((skill, index) => (
-              <SkillBar key={index} skill={skill.name} percentage={skill.percentage} delay={index * 0.05} />
+            {profile.skillsProficiency.map((skill, index) => (
+              <SkillBar key={skill.name} skill={skill.name} percentage={skill.percentage} delay={index * 0.05} />
             ))}
           </div>
         </div>
@@ -139,7 +104,7 @@ export default function Skills() {
           <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-white dark:from-slate-950 to-transparent z-10" />
 
           <div className="flex animate-marquee whitespace-nowrap">
-            {[...TECH_MARQUEE, ...TECH_MARQUEE].map((tech, index) => (
+            {[...profile.techMarquee, ...profile.techMarquee].map((tech, index) => (
               <span
                 key={index}
                 className="inline-flex items-center mx-6 text-gray-600 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-400 active:text-cyan-600 dark:active:text-cyan-400 hover:scale-125 active:scale-125 transition-all duration-200"

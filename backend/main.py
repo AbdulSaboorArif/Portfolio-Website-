@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, EmailStr, Field
 from typing import Optional
 import logging
+import os
 from datetime import datetime
 
 # Configure logging
@@ -17,11 +18,18 @@ app = FastAPI(
 )
 
 # CORS configuration
-origins = [
+default_origins = [
     "http://localhost:3000",
     "http://localhost:3001",
     "http://127.0.0.1:3000",
+    "https://portfolio-website-weld-beta.vercel.app",
 ]
+env_origins = [
+    origin.strip().rstrip("/")
+    for origin in os.getenv("FRONTEND_URLS", os.getenv("FRONTEND_URL", "")).split(",")
+    if origin.strip()
+]
+origins = list(dict.fromkeys(default_origins + env_origins))
 
 app.add_middleware(
     CORSMiddleware,

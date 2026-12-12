@@ -36,6 +36,7 @@ const config: Config = {
       },
       animation: {
         'marquee': 'marquee 30s linear infinite',
+        'spin-slow': 'spin 6s linear infinite',
         'fade-in': 'fadeIn 0.6s ease-out',
         'slide-up': 'slideUp 0.6s ease-out',
       },

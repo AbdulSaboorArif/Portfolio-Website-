@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { profile } from "@/lib/profile";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -9,13 +10,13 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Abdul Saboor Arif | Full-Stack Developer & Agentic AI Specialist",
-  description: "Full-Stack Developer specializing in Agentic AI, Web Development, Python, and modern automation technologies. Building intelligent web applications with Next.js, React, FastAPI, and AI agents.",
-  keywords: ["Full-Stack Developer", "Agentic AI", "Web Development", "Python", "Next.js", "React", "FastAPI", "AI Chatbots", "Automation"],
-  authors: [{ name: "Abdul Saboor Arif" }],
+  title: profile.seo.title,
+  description: profile.seo.description,
+  keywords: profile.seo.keywords,
+  authors: [{ name: profile.name }],
   openGraph: {
-    title: "Abdul Saboor Arif | Full-Stack Developer & Agentic AI Specialist",
-    description: "Building the agentic web one system at a time",
+    title: profile.seo.title,
+    description: profile.seo.ogDescription,
     type: "website",
     locale: "en_US",
   },
